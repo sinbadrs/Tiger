@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>بوت إشارات النمر - Pocket Option</title>
+  <meta name="theme-color" content="#16a34a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="إشارات النمر">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzBmMTcyYSIvPgogIDxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMTk2IiBmaWxsPSIjMTZhMzRhIiBvcGFjaXR5PSIwLjE4Ii8+CiAgPHRleHQgeD0iNTAlIiB5PSI1NCUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjUwIj7wn5CvPC90ZXh0Pgo8L3N2Zz4=">
+  <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzBmMTcyYSIvPgogIDxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMTk2IiBmaWxsPSIjMTZhMzRhIiBvcGFjaXR5PSIwLjE4Ii8+CiAgPHRleHQgeD0iNTAlIiB5PSI1NCUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjUwIj7wn5CvPC90ZXh0Pgo8L3N2Zz4=">
+  <link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjogItio2YjYqiDYpdi02KfYsdin2Kog2KfZhNmG2YXYsSAtIFBvY2tldCBPcHRpb24iLCAic2hvcnRfbmFtZSI6ICLYpdi02KfYsdin2Kog2KfZhNmG2YXYsSIsICJkZXNjcmlwdGlvbiI6ICLZiNin2KzZh9ipINio2YjYqiDYpdi02KfYsdin2Kog2KfZhNiq2K/Yp9mI2YQg2KfZhNii2YTZiiDZhdi5INmF2K3YsdmDINiq2YPZitmB2Yog2YTYrdin2YTYqSDYp9mE2LPZiNmCINmI2YXZhti32YLYqSDYp9mE2K/YrtmI2YQiLCAic3RhcnRfdXJsIjogIi4iLCAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwgImJhY2tncm91bmRfY29sb3IiOiAiI2ZmZmZmZiIsICJ0aGVtZV9jb2xvciI6ICIjMTZhMzRhIiwgIm9yaWVudGF0aW9uIjogInBvcnRyYWl0IiwgImRpciI6ICJydGwiLCAibGFuZyI6ICJhciIsICJpY29ucyI6IFt7InNyYyI6ICJkYXRhOmltYWdlL3N2Zyt4bWw7YmFzZTY0LFBITjJaeUI0Yld4dWN6MGlhSFIwY0RvdkwzZDNkeTUzTXk1dmNtY3ZNakF3TUM5emRtY2lJSFpwWlhkQ2IzZzlJakFnTUNBMU1USWdOVEV5SWo0S0lDQThjbVZqZENCM2FXUjBhRDBpTlRFeUlpQm9aV2xuYUhROUlqVXhNaUlnY25nOUlqRXhNaUlnWm1sc2JEMGlJekJtTVRjeVlTSXZQZ29nSUR4amFYSmpiR1VnWTNnOUlqSTFOaUlnWTNrOUlqSTFOaUlnY2owaU1UazJJaUJtYVd4c1BTSWpNVFpoTXpSaElpQnZjR0ZqYVhSNVBTSXdMakU0SWk4K0NpQWdQSFJsZUhRZ2VEMGlOVEFsSWlCNVBTSTFOQ1VpSUdSdmJXbHVZVzUwTFdKaGMyVnNhVzVsUFNKdGFXUmtiR1VpSUhSbGVIUXRZVzVqYUc5eVBTSnRhV1JrYkdVaUlHWnZiblF0YzJsNlpUMGlNalV3SWo3d241Q3ZQQzkwWlhoMFBnbzhMM04yWno0PSIsICJzaXplcyI6ICIxOTJ4MTkyIDUxMng1MTIiLCAidHlwZSI6ICJpbWFnZS9zdmcreG1sIiwgInB1cnBvc2UiOiAiYW55IG1hc2thYmxlIn1dfQ==">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --green: #16a34a;
+      --green-soft: #dcfce7;
+      --red: #dc2626;
+      --red-soft: #fee2e2;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --blue: #2563eb;
+      --blue-soft: #dbeafe;
+      --accent: #0f172a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 14px; max-width: 520px; margin: 0 auto; }
+    .header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon { width: 42px; height: 42px; border-radius: 12px; background: #0f172a; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+    .brand h1 { font-size: 16px; font-weight: 800; }
+    .brand p { font-size: 11px; color: var(--muted); }
+    .badge { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--amber-soft); color: var(--amber); }
+    .badge.live { background: var(--green-soft); color: var(--green); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 10px rgba(15,23,42,0.03); }
+    .card-title { font-size: 13px; font-weight: 700; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    select, input { width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); font-size: 13px; color: var(--text); outline: none; }
+    select:focus, input:focus { border-color: var(--green); }
+    .api-row { display: flex; gap: 6px; margin-bottom: 8px; }
+    .regime-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); margin-bottom: 10px; font-size: 12px; }
+    .regime-pill { padding: 3px 9px; border-radius: 999px; font-weight: 700; background: var(--blue-soft); color: var(--blue); }
+    .regime-pill.volatile { background: var(--red-soft); color: var(--red); }
+    .regime-pill.calm { background: var(--green-soft); color: var(--green); }
+    .chart-wrap { width: 100%; height: 155px; background: var(--surface); border-radius: 12px; border: 1px solid var(--border); overflow: hidden; margin-bottom: 10px; position: relative; }
+    canvas { width: 100%; height: 100%; display: block; }
+    .signal-box { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-radius: 14px; border: 2px solid var(--border); background: var(--surface); margin-bottom: 10px; transition: all 0.25s; }
+    .signal-box.buy { background: var(--green-soft); border-color: var(--green); color: #14532d; }
+    .signal-box.sell { background: var(--red-soft); border-color: var(--red); color: #7f1d1d; }
+    .signal-box.wait { background: var(--amber-soft); border-color: var(--amber); color: #78350f; }
+    .signal-main { display: flex; align-items: center; gap: 10px; }
+    .signal-icon { font-size: 32px; line-height: 1; }
+    .signal-text { font-size: 18px; font-weight: 900; }
+    .signal-sub { font-size: 11px; opacity: 0.9; }
+    .timer-pill { font-size: 13px; font-weight: 800; padding: 6px 10px; border-radius: 10px; background: rgba(255,255,255,0.9); color: var(--text); }
+    .zone-box { border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; font-size: 12px; border: 1px dashed var(--border); background: var(--surface); }
+    .zone-box.buy { border-color: var(--green); background: #f0fdf4; color: #14532d; }
+    .zone-box.sell { border-color: var(--red); background: #fef2f2; color: #7f1d1d; }
+    .zone-box.wait { border-color: var(--amber); background: #fffbeb; color: #78350f; }
+    .zone-row { display: flex; justify-content: space-between; margin-top: 4px; font-weight: 700; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    button { cursor: pointer; border: none; border-radius: 10px; padding: 10px; font-size: 13px; font-weight: 700; transition: opacity 0.15s; }
+    button:active { opacity: 0.8; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-outline { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; text-align: center; }
+    .stat-box { padding: 10px 6px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); }
+    .stat-box.win { background: var(--green-soft); border-color: #bbf7d0; color: var(--green); }
+    .stat-box.loss { background: var(--red-soft); border-color: #fecaca; color: var(--red); }
+    .stat-num { font-size: 20px; font-weight: 900; }
+    .stat-lbl { font-size: 11px; }
+    .history-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .history-table th, .history-table td { padding: 7px 4px; text-align: center; border-bottom: 1px solid var(--border); }
+    .pill-win { background: var(--green-soft); color: var(--green); padding: 2px 8px; border-radius: 999px; font-weight: 700; }
+    .pill-loss { background: var(--red-soft); color: var(--red); padding: 2px 8px; border-radius: 999px; font-weight: 700; }
+    .id-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .id-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); font-size: 12px; font-weight: 600; }
+    .id-chip button { padding: 0; background: transparent; color: var(--red); font-size: 14px; }
+    .id-form { display: flex; gap: 6px; }
+    .note { font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+    .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 8px 16px; border-radius: 999px; font-size: 12px; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 99; }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="brand">
+      <div class="brand-icon">🐯</div>
+      <div>
+        <h1>بوت إشارات النمر</h1>
+        <p>Pocket Option • تكيّف تلقائي مع حالة السوق</p>
+      </div>
+    </div>
+    <span class="badge" id="modeBadge">وضع محاكاة</span>
+  </div>
+
+  <!-- ربط Twelve Data API -->
+  <div class="card">
+    <div class="card-title">
+      <span>ربط بيانات السوق الحقيقية (Twelve Data API)</span>
+      <span style="font-size:11px;color:var(--muted);" id="priceReadout">--</span>
+    </div>
+    <div class="api-row">
+      <input type="password" id="apiKeyInput" placeholder="أدخل مفتاح Twelve Data API Key (يُحفظ محلياً)">
+      <button class="btn-primary" style="white-space:nowrap;padding:0 12px;" id="saveApiBtn">حفظ وتحليل</button>
+    </div>
+    <div class="btn-row">
+      <button class="btn-outline" id="refreshApiBtn">تحديث السعر الآن</button>
+      <button class="btn-outline" id="clearApiBtn">إلغاء الربط (محاكاة)</button>
+    </div>
+  </div>
+
+  <!-- الإعدادات والشارت -->
+  <div class="card">
+    <div class="card-title">
+      <span>إعدادات الزوج والإطار الزمني</span>
+      <span style="font-size:11px;color:var(--green);">الحد الأدنى: $10</span>
+    </div>
+    <div class="controls">
+      <select id="pairSelect">
+        <option value="EUR/USD">EUR/USD</option>
+        <option value="GBP/USD">GBP/USD</option>
+        <option value="USD/JPY">USD/JPY</option>
+        <option value="GBP/JPY">GBP/JPY</option>
+        <option value="AUD/USD">AUD/USD</option>
+        <option value="USD/CAD">USD/CAD</option>
+        <option value="EUR/JPY">EUR/JPY</option>
+        <option value="XAU/USD">XAU/USD (ذهب)</option>
+      </select>
+      <select id="timeframeSelect">
+        <option value="1min">صفقة: 1 دقيقة</option>
+        <option value="5min">صفقة: 5 دقائق</option>
+        <option value="15min">صفقة: 15 دقيقة</option>
+      </select>
+    </div>
+
+    <!-- شريط التكيّف التلقائي مع حالة السوق -->
+    <div class="regime-bar">
+      <div>
+        <span class="regime-pill" id="regimePill">جاري التقييم</span>
+        <span style="margin-right:6px;color:var(--muted);" id="adaptiveParamsText">EMA -- • RSI --</span>
+      </div>
+      <div style="font-weight:700;color:var(--text);" id="recalibText">تحديث: --</div>
+    </div>
+
+    <div class="chart-wrap">
+      <canvas id="chartCanvas"></canvas>
+    </div>
+
+    <div class="signal-box" id="signalBox">
+      <div class="signal-main">
+        <div class="signal-icon" id="signalIcon">🐯</div>
+        <div>
+          <div class="signal-text" id="signalText">جاري التحليل...</div>
+          <div class="signal-sub" id="signalSub">محرك تكيفي نشط</div>
+        </div>
+      </div>
+      <div class="timer-pill" id="timerPill">30s</div>
+    </div>
+
+    <!-- منطقة الدخول -->
+    <div class="zone-box" id="zoneBox">
+      <div id="zoneInstruction">منطقة الدخول: بانتظار تحليل الشموع...</div>
+      <div class="zone-row">
+        <span id="currentPriceText">السعر الحالي: --</span>
+        <span id="entryZoneText">النطاق: --</span>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-primary" id="newSignalBtn">إعادة تحليل وتكيّف</button>
+      <button class="btn-outline" id="copyBtn">نسخ لتيليجرام</button>
+    </div>
+    <p class="note" id="marketNote">يضبط البوت تلقائياً فترة EMA، حدود RSI، ومدة الفحص حسب التذبذب والاتجاه.</p>
+  </div>
+
+  <!-- إحصائيات الجلسة -->
+  <div class="card">
+    <div class="card-title">
+      <span>إحصائيات الجلسة</span>
+      <span class="badge live" id="winRateBadge">نسبة النجاح: 0%</span>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-box win">
+        <div class="stat-num" id="winCount">0</div>
+        <div class="stat-lbl">ربح (Win)</div>
+      </div>
+      <div class="stat-box loss">
+        <div class="stat-num" id="lossCount">0</div>
+        <div class="stat-lbl">خسارة (Loss)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="totalCount">0</div>
+        <div class="stat-lbl">الإجمالي</div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-green" id="winBtn">✅ تسجيل صفقة ربح</button>
+      <button class="btn-red" id="lossBtn">❌ تسجيل صفقة خسارة</button>
+    </div>
+  </div>
+
+  <!-- سجل الإشارات -->
+  <div class="card">
+    <div class="card-title">
+      <span>سجل الإشارات الأخيرة</span>
+      <button class="btn-outline" style="padding:4px 8px;font-size:11px;" id="clearHistoryBtn">مسح السجل</button>
+    </div>
+    <table class="history-table">
+      <thead>
+        <tr>
+          <th>الوقت</th>
+          <th>الزوج</th>
+          <th>الإشارة</th>
+          <th>منطقة الدخول</th>
+          <th>النتيجة</th>
+        </tr>
+      </thead>
+      <tbody id="historyBody"></tbody>
+    </table>
+  </div>
+
+  <!-- إدارة أرقام الحسابات ID -->
+  <div class="card">
+    <div class="card-title">
+      <span>إدارة أرقام الحسابات (Account IDs)</span>
+      <span style="font-size:11px;color:var(--muted);" id="idCount">0 حساب</span>
+    </div>
+    <div class="id-form">
+      <input type="text" id="idInput" placeholder="أدخل رقم ID الحساب (مثال: 84920144)">
+      <button class="btn-primary" style="white-space:nowrap;padding:0 14px;" id="addIdBtn">إضافة</button>
+    </div>
+    <div class="id-list" id="idList"></div>
+  </div>
+
+  <div class="toast" id="toast">تم</div>
+
+  <script>
+    const state = {
+      apiKey: localStorage.getItem('tiger_td_api_key') || '',
+      ids: JSON.parse(localStorage.getItem('tiger_ids') || '[]'),
+      history: JSON.parse(localStorage.getItem('tiger_history') || '[]'),
+      candles: [],
+      currentSignal: null,
+      lastLoggedId: null,
+      countdown: 30,
+      lastRegime: null,
+      lastRecalibTime: '--'
+    };
+
+    const apiKeyInput = document.getElementById('apiKeyInput');
+    const pairSelect = document.getElementById('pairSelect');
+    const timeframeSelect = document.getElementById('timeframeSelect');
+    const modeBadge = document.getElementById('modeBadge');
+    const priceReadout = document.getElementById('priceReadout');
+    const regimePill = document.getElementById('regimePill');
+    const adaptiveParamsText = document.getElementById('adaptiveParamsText');
+    const recalibText = document.getElementById('recalibText');
+    const marketNote = document.getElementById('marketNote');
+    const signalBox = document.getElementById('signalBox');
+    const signalIcon = document.getElementById('signalIcon');
+    const signalText = document.getElementById('signalText');
+    const signalSub = document.getElementById('signalSub');
+    const zoneBox = document.getElementById('zoneBox');
+    const zoneInstruction = document.getElementById('zoneInstruction');
+    const currentPriceText = document.getElementById('currentPriceText');
+    const entryZoneText = document.getElementById('entryZoneText');
+    const timerPill = document.getElementById('timerPill');
+    const canvas = document.getElementById('chartCanvas');
+    const ctx = canvas.getContext('2d');
+
+    apiKeyInput.value = state.apiKey;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function saveState() {
+      localStorage.setItem('tiger_td_api_key', state.apiKey);
+      localStorage.setItem('tiger_ids', JSON.stringify(state.ids));
+      localStorage.setItem('tiger_history', JSON.stringify(state.history));
+    }
+
+    function decimalsForPair(pair) {
+      if (pair.includes('JPY')) return 3;
+      if (pair.includes('XAU')) return 2;
+      return 5;
+    }
+
+    function formatPrice(val, pair) {
+      return Number(val).toFixed(decimalsForPair(pair));
+    }
+
+    function calcEMA(values, period) {
+      const k = 2 / (period + 1);
+      let ema = values[0];
+      for (let i = 1; i < values.length; i++) {
+        ema = values[i] * k + ema * (1 - k);
+      }
+      return ema;
+    }
+
+    function calcRSI(closes, period = 14) {
+      if (closes.length <= period) return 50;
+      let gains = 0, losses = 0;
+      for (let i = closes.length - period; i < closes.length; i++) {
+        const diff = closes[i] - closes[i - 1];
+        if (diff >= 0) gains += diff;
+        else losses -= diff;
+      }
+      if (losses === 0) return 100;
+      const rs = (gains / period) / (losses / period);
+      return 100 - (100 / (1 + rs));
+    }
+
+    function calcATR(candles, period = 14) {
+      const trs = [];
+      for (let i = 1; i < candles.length; i++) {
+        const c = candles[i];
+        const prev = candles[i - 1];
+        trs.push(Math.max(c.high - c.low, Math.abs(c.high - prev.close), Math.abs(c.low - prev.close)));
+      }
+      const slice = trs.slice(-period);
+      return slice.reduce((a, b) => a + b, 0) / (slice.length || 1);
+    }
+
+    function detectMarketRegime(candles, pair) {
+      const closes = candles.map(c => c.close);
+      const atr = calcATR(candles, 14);
+      const lastPrice = closes[closes.length - 1] || 1;
+      const atrPct = (atr / lastPrice) * 100;
+      const emaFast = calcEMA(closes.slice(-14), 7);
+      const emaSlow = calcEMA(closes, 24);
+      const slopePct = Math.abs(emaFast - emaSlow) / lastPrice * 100;
+
+      // Adaptive tuning rules based on regime
+      if (atrPct > (pair.includes('XAU') ? 0.25 : 0.08)) {
+        return {
+          key: 'VOLATILE',
+          label: 'تذبذب مرتفع',
+          cls: 'volatile',
+          emaPeriod: 28,
+          rsiBuyMax: 65,
+          rsiSellMin: 35,
+          zoneMult: 1.5,
+          intervalSec: 45,
+          note: 'السوق متقلب: تم توسيع منطقة الدخول ورفع فلاتر RSI لتقليل الإشارات الكاذبة.'
+        };
+      }
+      if (slopePct > (pair.includes('XAU') ? 0.12 : 0.04)) {
+        return {
+          key: 'TRENDING',
+          label: 'اتجاه واضح',
+          cls: '',
+          emaPeriod: 16,
+          rsiBuyMax: 76,
+          rsiSellMin: 24,
+          zoneMult: 1.0,
+          intervalSec: 30,
+          note: 'اتجاه نشط: تم تسريع EMA وتضييق التصحيح للدخول مع الزخم.'
+        };
+      }
+      return {
+        key: 'CALM',
+        label: 'عرضي هادئ',
+        cls: 'calm',
+        emaPeriod: 21,
+        rsiBuyMax: 70,
+        rsiSellMin: 30,
+        zoneMult: 0.85,
+        intervalSec: 35,
+        note: 'حركة عرضية هادئة: يعتمد البوت على الارتداد من حدود النطاق.'
+      };
+    }
+
+    function initSimulatedCandles(pair) {
+      let price = pair.includes('XAU') ? 2640 : pair.includes('JPY') ? 156.4 : 1.085;
+      const step = pair.includes('XAU') ? 4.5 : pair.includes('JPY') ? 0.14 : 0.0012;
+      state.candles = [];
+      for (let i = 0; i < 36; i++) {
+        const open = price;
+        const close = open + (Math.random() - 0.49) * step;
+        const high = Math.max(open, close) + Math.random() * step * 0.4;
+        const low = Math.min(open, close) - Math.random() * step * 0.4;
+        state.candles.push({ open, high, low, close });
+        price = close;
+      }
+    }
+
+    async function fetchRealCandles() {
+      const pair = pairSelect.value;
+      const interval = timeframeSelect.value;
+      if (!state.apiKey) {
+        modeBadge.textContent = 'وضع محاكاة';
+        modeBadge.classList.remove('live');
+        if (!state.candles.length) initSimulatedCandles(pair);
+        else {
+          const last = state.candles[state.candles.length - 1];
+          const step = pair.includes('XAU') ? 1.8 : pair.includes('JPY') ? 0.05 : 0.0005;
+          const open = last.close;
+          const close = open + (Math.random() - 0.5) * step;
+          state.candles.push({
+            open,
+            high: Math.max(open, close) + Math.random() * step * 0.4,
+            low: Math.min(open, close) - Math.random() * step * 0.4,
+            close
+          });
+          if (state.candles.length > 36) state.candles.shift();
+        }
+        analyzeAndRender();
+        return;
+      }
+
+      try {
+        const url = `https://api.twelvedata.com/time_series?symbol=${encodeURIComponent(pair)}&interval=${interval}&outputsize=36&apikey=${encodeURIComponent(state.apiKey)}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data.status === 'error' || !Array.isArray(data.values)) {
+          showToast(data.message || 'تعذر جلب البيانات من Twelve Data');
+          modeBadge.textContent = 'خطأ API';
+          modeBadge.classList.remove('live');
+          return;
+        }
+        state.candles = data.values.reverse().map(v => ({
+          open: parseFloat(v.open),
+          high: parseFloat(v.high),
+          low: parseFloat(v.low),
+          close: parseFloat(v.close)
+        }));
+        modeBadge.textContent = 'مباشر API';
+        modeBadge.classList.add('live');
+        analyzeAndRender();
+      } catch (e) {
+        showToast('خطأ في الاتصال بـ API');
+      }
+    }
+
+    function analyzeAndRender() {
+      const pair = pairSelect.value;
+      const closes = state.candles.map(c => c.close);
+      const lastPrice = closes[closes.length - 1];
+      const regime = detectMarketRegime(state.candles, pair);
+
+      const ema = calcEMA(closes, regime.emaPeriod);
+      const rsi = calcRSI(closes, 14);
+      const atr = calcATR(state.candles, 14);
+
+      const now = new Date();
+      const timeStr = now.toTimeString().slice(0, 8);
+      if (state.lastRegime !== regime.key) {
+        state.lastRegime = regime.key;
+        state.lastRecalibTime = timeStr;
+        showToast(`تم تكيّف البوت تلقائياً: ${regime.label}`);
+      }
+
+      regimePill.textContent = regime.label;
+      regimePill.className = 'regime-pill ' + regime.cls;
+      adaptiveParamsText.textContent = `EMA${regime.emaPeriod} • RSI ${rsi.toFixed(1)}`;
+      recalibText.textContent = `تكيّف: ${state.lastRecalibTime}`;
+      marketNote.textContent = regime.note;
+
+      let decision = 'WAIT';
+      if (regime.key === 'VOLATILE' && rsi > 42 && rsi < 58) {
+        decision = 'WAIT';
+      } else if ((lastPrice >= ema && rsi <= regime.rsiBuyMax) || rsi < 30) {
+        decision = 'BUY';
+      } else if ((lastPrice < ema && rsi >= regime.rsiSellMin) || rsi > 72) {
+        decision = 'SELL';
+      }
+
+      const zonePad = Math.max(atr * 0.35 * regime.zoneMult, pair.includes('XAU') ? 0.8 : pair.includes('JPY') ? 0.03 : 0.00025);
+      let zoneText = '--', instruction = '';
+
+      if (decision === 'BUY') {
+        const entryHigh = lastPrice - zonePad * 0.4;
+        const entryLow = lastPrice - zonePad * 1.4;
+        zoneText = `${formatPrice(entryLow, pair)} - ${formatPrice(entryHigh, pair)}`;
+        instruction = 'إشارة شراء خضراء: انتظر نزول السعر إلى منطقة الدخول ثم ادخل شراء';
+        signalBox.className = 'signal-box buy';
+        signalIcon.textContent = '⬆️🐯';
+        signalText.textContent = 'شراء (CALL)';
+        zoneBox.className = 'zone-box buy';
+      } else if (decision === 'SELL') {
+        const entryLow = lastPrice + zonePad * 0.4;
+        const entryHigh = lastPrice + zonePad * 1.4;
+        zoneText = `${formatPrice(entryLow, pair)} - ${formatPrice(entryHigh, pair)}`;
+        instruction = 'إشارة بيع حمراء: انتظر صعود السعر إلى منطقة الدخول ثم ادخل بيع';
+        signalBox.className = 'signal-box sell';
+        signalIcon.textContent = '⬇️🐯';
+        signalText.textContent = 'بيع (PUT)';
+        zoneBox.className = 'zone-box sell';
+      } else {
+        zoneText = 'تجنب الدخول حالياً';
+        instruction = 'حالة السوق غير واضحة: يُفضّل الانتظار حتى تتضح منطقة الدخول';
+        signalBox.className = 'signal-box wait';
+        signalIcon.textContent = '⏸️🐯';
+        signalText.textContent = 'انتظار (WAIT)';
+        zoneBox.className = 'zone-box wait';
+      }
+
+      state.currentSignal = {
+        id: Date.now(),
+        time: timeStr,
+        pair,
+        direction: decision,
+        timeframe: timeframeSelect.value,
+        entryZone: zoneText,
+        regime: regime.label,
+        price: formatPrice(lastPrice, pair)
+      };
+
+      priceReadout.textContent = `${pair}: ${formatPrice(lastPrice, pair)}`;
+      signalSub.textContent = `${regime.label} • EMA${regime.emaPeriod}: ${formatPrice(ema, pair)}`;
+      zoneInstruction.textContent = instruction;
+      currentPriceText.textContent = `السعر الحالي: ${formatPrice(lastPrice, pair)}`;
+      entryZoneText.textContent = `منطقة الدخول: ${zoneText}`;
+
+      state.countdown = regime.intervalSec;
+      timerPill.textContent = state.countdown + 's';
+      drawChart();
+    }
+
+    function drawChart() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width * devicePixelRatio;
+      canvas.height = rect.height * devicePixelRatio;
+      ctx.scale(devicePixelRatio, devicePixelRatio);
+      const w = rect.width, h = rect.height;
+      ctx.clearRect(0, 0, w, h);
+      if (!state.candles.length) return;
+
+      const highs = state.candles.map(c => c.high);
+      const lows = state.candles.map(c => c.low);
+      const max = Math.max(...highs), min = Math.min(...lows);
+      const range = max - min || 0.0001;
+      const pad = 12;
+      const cw = (w - pad * 2) / state.candles.length;
+
+      state.candles.forEach((c, i) => {
+        const x = pad + i * cw + cw / 2;
+        const yO = h - pad - ((c.open - min) / range) * (h - pad * 2);
+        const yC = h - pad - ((c.close - min) / range) * (h - pad * 2);
+        const yH = h - pad - ((c.high - min) / range) * (h - pad * 2);
+        const yL = h - pad - ((c.low - min) / range) * (h - pad * 2);
+        const isUp = c.close >= c.open;
+        ctx.strokeStyle = isUp ? '#16a34a' : '#dc2626';
+        ctx.fillStyle = isUp ? '#16a34a' : '#dc2626';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(x, yH);
+        ctx.lineTo(x, yL);
+        ctx.stroke();
+        const bodyY = Math.min(yO, yC);
+        const bodyH = Math.max(Math.abs(yO - yC), 2);
+        ctx.fillRect(x - cw * 0.3, bodyY, cw * 0.6, bodyH);
+      });
+    }
+
+    function renderStats() {
+      const wins = state.history.filter(x => x.result === 'WIN').length;
+      const losses = state.history.filter(x => x.result === 'LOSS').length;
+      const total = wins + losses;
+      const rate = total ? Math.round((wins / total) * 100) : 0;
+      document.getElementById('winCount').textContent = wins;
+      document.getElementById('lossCount').textContent = losses;
+      document.getElementById('totalCount').textContent = total;
+      document.getElementById('winRateBadge').textContent = `نسبة النجاح: ${rate}%`;
+
+      const tbody = document.getElementById('historyBody');
+      tbody.innerHTML = state.history.slice(0, 20).map(item => `
+        <tr>
+          <td>${item.time}</td>
+          <td style="font-weight:700;">${item.pair}</td>
+          <td style="color:${item.direction === 'BUY' ? '#16a34a' : item.direction === 'SELL' ? '#dc2626' : '#d97706'};font-weight:700;">
+            ${item.direction === 'BUY' ? '↑ شراء' : item.direction === 'SELL' ? '↓ بيع' : '⏸ انتظار'}
+          </td>
+          <td style="font-size:11px;">${item.entryZone || item.timeframe}</td>
+          <td><span class="${item.result === 'WIN' ? 'pill-win' : 'pill-loss'}">${item.result === 'WIN' ? 'ربح' : 'خسارة'}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    function logResult(result) {
+      if (!state.currentSignal || state.currentSignal.direction === 'WAIT') {
+        return showToast('لا توجد إشارة دخول نشطة للتسجيل');
+      }
+      if (state.lastLoggedId === state.currentSignal.id) {
+        return showToast('تم تسجيل نتيجة هذه الإشارة مسبقاً');
+      }
+      state.lastLoggedId = state.currentSignal.id;
+      state.history.unshift({ ...state.currentSignal, result });
+      saveState();
+      renderStats();
+      showToast(result === 'WIN' ? 'تم تسجيل صفقة ربح ✅' : 'تم تسجيل صفقة خسارة ❌');
+    }
+
+    function renderIds() {
+      document.getElementById('idCount').textContent = `${state.ids.length} حساب`;
+      document.getElementById('idList').innerHTML = state.ids.map((id, i) => `
+        <span class="id-chip">ID: ${id} <button onclick="removeId(${i})">×</button></span>
+      `).join('');
+    }
+
+    window.removeId = function(index) {
+      state.ids.splice(index, 1);
+      saveState();
+      renderIds();
+    };
+
+    document.getElementById('saveApiBtn').onclick = () => {
+      state.apiKey = apiKeyInput.value.trim();
+      saveState();
+      fetchRealCandles();
+      showToast(state.apiKey ? 'تم حفظ مفتاح API وبدء التحليل التكيفي' : 'تم حفظ الإعداد');
+    };
+
+    document.getElementById('refreshApiBtn').onclick = fetchRealCandles;
+    document.getElementById('clearApiBtn').onclick = () => {
+      state.apiKey = '';
+      apiKeyInput.value = '';
+      saveState();
+      state.candles = [];
+      fetchRealCandles();
+      showToast('تم الرجوع إلى وضع المحاكاة');
+    };
+
+    document.getElementById('addIdBtn').onclick = () => {
+      const val = document.getElementById('idInput').value.trim();
+      if (!val) return;
+      if (!state.ids.includes(val)) {
+        state.ids.push(val);
+        saveState();
+        renderIds();
+        document.getElementById('idInput').value = '';
+        showToast('تم إضافة رقم الحساب ID');
+      } else {
+        showToast('الرقم مضاف مسبقاً');
+      }
+    };
+
+    document.getElementById('newSignalBtn').onclick = fetchRealCandles;
+    document.getElementById('winBtn').onclick = () => logResult('WIN');
+    document.getElementById('lossBtn').onclick = () => logResult('LOSS');
+    document.getElementById('clearHistoryBtn').onclick = () => {
+      state.history = [];
+      state.lastLoggedId = null;
+      saveState();
+      renderStats();
+      showToast('تم مسح السجل');
+    };
+
+    document.getElementById('copyBtn').onclick = () => {
+      if (!state.currentSignal) return;
+      const s = state.currentSignal;
+      const dir = s.direction === 'BUY' ? '🟢⬆️ شراء (CALL)' : s.direction === 'SELL' ? '🔴⬇️ بيع (PUT)' : '⏸️ انتظار';
+      const txt = `🐯 إشارات النمر | Pocket Option\nالزوج: ${s.pair}\nحالة السوق: ${s.regime}\nالاتجاه: ${dir}\nمنطقة الدخول: ${s.entryZone}\nالمدة: ${s.timeframe}\nالوقت: ${s.time}`;
+      navigator.clipboard.writeText(txt).then(() => showToast('تم نسخ الإشارة لتيليجرام'));
+    };
+
+    pairSelect.onchange = () => { state.candles = []; state.lastRegime = null; fetchRealCandles(); };
+    timeframeSelect.onchange = fetchRealCandles;
+
+    setInterval(() => {
+      state.countdown--;
+      if (state.countdown <= 0) {
+        fetchRealCandles();
+      }
+      timerPill.textContent = state.countdown + 's';
+    }, 1000);
+
+    fetchRealCandles();
+    renderStats();
+    renderIds();
+  </script>
+</body>
+</html>
